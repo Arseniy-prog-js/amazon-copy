@@ -67,6 +67,21 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
 }
 
 // УПРАЖНЕНИЯ
+// This code was copied from the solutions of exercises 14f - 14n.
+export function updateQuantity(productId, newQuantity) {
+  let matchingItem;
+
+  cart.forEach((cartItem) => {
+    if (productId === cartItem.productId) {
+      matchingItem = cartItem;
+    }
+  });
+
+  matchingItem.quantity = newQuantity;
+
+  saveToStorage();
+}
+
 export function calculateCartQuantity(cart) {
   let cartQuantity = 0;
   
