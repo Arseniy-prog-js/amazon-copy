@@ -6,13 +6,17 @@ import { loadProducts, loadProductsFetch } from '../data/products.js';
 //import '../data/backend-practise.js';
 
 async function loadPage() {
-  console.log('load page');
+  try {
+    //throw 'error1';
 
-  await loadProductsFetch();
+    await loadProductsFetch();
 
-  renderCheckoutHeader();
-  renderOrderSummary();
-  renderPaymentSummary();
+    renderCheckoutHeader();
+    renderOrderSummary();
+    renderPaymentSummary();
+  } catch (error) {
+    console.log('unexpected error. please try again later');
+  }
 }
 loadPage()
 
